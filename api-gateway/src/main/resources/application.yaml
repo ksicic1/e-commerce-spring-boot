@@ -1,0 +1,49 @@
+server:
+  port: 8080
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+auth:
+  service:
+    url: http://auth-service:8084/auth
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            # Route for /auth/** to auth-service
+            - id: auth-service-route
+              uri: http://auth-service:8084
+              predicates: Path=/auth/**
+
+            # Route for /products/** to product-service
+            - id: product-service-route
+              uri: http://product-service:8081
+              predicates: Path=/products/**
+              filters:
+                - JwtValidation
+
+            # Route for /orders/** to order-service
+            - id: order-service-route
+              uri: http://order-service:8082
+              predicates: Path=/orders/**
+              filters:
+                - JwtValidation
+
+            # Route for /inventories/** to inventory-service
+            - id: inventory-service-route
+              uri: http://inventory-service:8083
+              predicates: Path=/inventories/**
+              filters:
+                - JwtValidation
+          discovery:
+            locator:
+              lower-case-service-id: true
+              enabled: true

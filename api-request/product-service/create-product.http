@@ -1,0 +1,9 @@
+### Creates a new product entity
+POST http://localhost:8080/products
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Table",
+  "price": 120.50
+}

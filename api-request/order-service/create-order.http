@@ -1,0 +1,9 @@
+### Creates a new order entity
+POST http://localhost:8080/orders
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "productId": 1,
+  "quantity": 1
+}
